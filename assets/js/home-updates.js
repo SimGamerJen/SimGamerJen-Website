@@ -17,7 +17,7 @@
         publishedText: '2 hours ago', image: '', url: 'https://www.youtube.com/@SimGamerJen/posts',
       },
       {
-        id: 'demo2', channel: 'SimGamerJen+', handle: '@SimGamerJen+', type: 'text',
+        id: 'demo2', channel: 'SimGamerJen+', handle: '@SimGamerJenPlus', type: 'text',
         text: 'Tonight’s stream is scheduled. New settlement, questionable planning decisions and absolutely no guarantee the bridge survives contact with reality.',
         publishedText: '1 day ago', image: '', url: 'https://www.youtube.com/@SimGamerJenPlus/posts',
       },

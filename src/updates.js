@@ -1,6 +1,6 @@
 const CHANNELS = [
   { key: 'sgj', label: 'SimGamerJen', handle: '@SimGamerJen', postsUrl: 'https://www.youtube.com/@SimGamerJen/posts' },
-  { key: 'stream', label: 'SimGamerJen+', handle: '@SimGamerJen+', postsUrl: 'https://www.youtube.com/@SimGamerJenPlus/posts' },
+  { key: 'stream', label: 'SimGamerJen+', handle: '@SimGamerJenPlus', postsUrl: 'https://www.youtube.com/@SimGamerJenPlus/posts' },
 ];
 
 const CACHE_SECONDS = 600;

@@ -11,7 +11,7 @@ Configure these as Worker **secrets**, never as repository files or client-side 
 - `YOUTUBE_REFRESH_TOKEN_SGJ`
 - `YOUTUBE_REFRESH_TOKEN_STREAMGAMERJEN`
 
-The same Google OAuth client ID/secret is used for both channels. Each YouTube identity gets its own refresh token.
+The same Google OAuth client ID/secret is used for both channels. Each YouTube identity gets its own refresh token. The second channel is displayed as **SimGamerJen+** and its current public handle is **@SimGamerJenPlus**. The existing Cloudflare secret identifier `YOUTUBE_REFRESH_TOKEN_STREAMGAMERJEN` remains intentionally unchanged for compatibility; changing the YouTube channel name/handle does not require changing the secret's identifier.
 
 ## Google Cloud
 
@@ -24,7 +24,7 @@ The same Google OAuth client ID/secret is used for both channels. Each YouTube i
 
 ## Authorise each channel separately
 
-Generate one refresh token while authorised as the YouTube identity that owns **SimGamerJen**, then a second refresh token while authorised as the identity that owns **StreamGamerJen**. Store them under the matching Cloudflare secret names above.
+Generate one refresh token while authorised as the YouTube identity that owns **SimGamerJen**, then a second refresh token while authorised as the identity that owns **SimGamerJen+**. Store them under the matching Cloudflare secret names above.
 
 If both channels are Brand Accounts managed by the same Google login, verify carefully which YouTube identity is selected during each consent flow before storing the token.
 

@@ -1,6 +1,6 @@
 const CHANNELS = [
   { key: 'sgj', label: 'SimGamerJen', handle: '@SimGamerJen', postsUrl: 'https://www.youtube.com/@SimGamerJen/posts' },
-  { key: 'stream', label: 'StreamGamerJen', handle: '@StreamGamerJen', postsUrl: 'https://www.youtube.com/@StreamGamerJen/posts' },
+  { key: 'stream', label: 'SimGamerJen+', handle: '@SimGamerJenPlus', postsUrl: 'https://www.youtube.com/@SimGamerJenPlus/posts' },
 ];
 
 const CACHE_SECONDS = 600;
@@ -209,7 +209,7 @@ function mergePosts(groups) {
 
 async function getUpdates(request, ctx) {
   const cache = caches.default;
-  const key = new Request(new URL('/api/updates-v3', request.url), { method: 'GET' });
+  const key = new Request(new URL('/api/updates-v4', request.url), { method: 'GET' });
   const cached = await cache.match(key);
   if (cached) return cached.json();
 

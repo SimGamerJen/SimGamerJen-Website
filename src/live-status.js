@@ -4,7 +4,7 @@ const UPCOMING_WINDOW_MS = 7 * 24 * 60 * 60 * 1000;
 const UPCOMING_GRACE_MS = 2 * 60 * 60 * 1000;
 const YOUTUBE_CHANNELS = {
   sgj: { label: 'SimGamerJen', url: 'https://www.youtube.com/@SimGamerJen/live', refreshSecret: 'YOUTUBE_REFRESH_TOKEN_SGJ' },
-  stream: { label: 'StreamGamerJen', url: 'https://www.youtube.com/@StreamGamerJen/live', refreshSecret: 'YOUTUBE_REFRESH_TOKEN_STREAMGAMERJEN' },
+  stream: { label: 'SimGamerJen+', url: 'https://www.youtube.com/@SimGamerJenPlus/live', refreshSecret: 'YOUTUBE_REFRESH_TOKEN_STREAMGAMERJEN' },
 };
 
 function json(data, status = 200, cache = 'public, max-age=30, s-maxage=45') {
@@ -159,7 +159,7 @@ function nearestUpcoming(...candidates) {
 }
 
 async function getLiveData(request, env, ctx) {
-  const cache = caches.default; const key = new Request(new URL('/api/live-status-v3', request.url), { method: 'GET' }); const cached = await cache.match(key); if (cached) return cached.json();
+  const cache = caches.default; const key = new Request(new URL('/api/live-status-v4', request.url), { method: 'GET' }); const cached = await cache.match(key); if (cached) return cached.json();
   const [twitch, sgjYouTube, streamYouTube] = await Promise.all([getTwitchStatus(request, env, ctx), getYouTubeChannelStatus(request, env, ctx, 'sgj', YOUTUBE_CHANNELS.sgj), getYouTubeChannelStatus(request, env, ctx, 'stream', YOUTUBE_CHANNELS.stream)]);
   const activeYouTube = sgjYouTube.live ? sgjYouTube : (streamYouTube.live ? streamYouTube : null);
   const live = Boolean(twitch.live || activeYouTube);
@@ -183,7 +183,7 @@ async function getLiveData(request, env, ctx) {
         live: false,
         channels: {
           SimGamerJen: { configured: sgjYouTube.configured, unavailable: Boolean(sgjYouTube.unavailable), upcoming: sgjYouTube.upcoming || null },
-          StreamGamerJen: { configured: streamYouTube.configured, unavailable: Boolean(streamYouTube.unavailable), upcoming: streamYouTube.upcoming || null },
+          'SimGamerJen+': { configured: streamYouTube.configured, unavailable: Boolean(streamYouTube.unavailable), upcoming: streamYouTube.upcoming || null },
         },
       },
     },
@@ -195,7 +195,7 @@ export async function handleLiveStatus(request, env, ctx) {
   const url = new URL(request.url); if (request.method !== 'GET') return null;
   if (url.pathname === '/api/live-status') { try { return json(await getLiveData(request, env, ctx)); } catch (error) { return json({ configured: false, live: false, state: 'offline', unavailable: true, error: String(error?.message || error) }, 503, 'no-store'); } }
   if (url.pathname === '/api/live-status/diagnostics') {
-    try { const [sgj, stream] = await Promise.all([diagnoseYouTubeChannel(env, 'sgj', YOUTUBE_CHANNELS.sgj), diagnoseYouTubeChannel(env, 'stream', YOUTUBE_CHANNELS.stream)]); return json({ checkedAt: new Date().toISOString(), youtube: { SimGamerJen: sgj, StreamGamerJen: stream } }, 200, 'no-store'); }
+    try { const [sgj, stream] = await Promise.all([diagnoseYouTubeChannel(env, 'sgj', YOUTUBE_CHANNELS.sgj), diagnoseYouTubeChannel(env, 'stream', YOUTUBE_CHANNELS.stream)]); return json({ checkedAt: new Date().toISOString(), youtube: { SimGamerJen: sgj, 'SimGamerJen+': stream } }, 200, 'no-store'); }
     catch (error) { return json({ unavailable: true, stage: 'diagnostics', error: String(error?.message || error) }, 503, 'no-store'); }
   }
   if (url.pathname === '/api/live-thumbnail') {

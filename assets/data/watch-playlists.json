@@ -22,20 +22,20 @@
     {
       "code": "FOUND",
       "title": "Foundation",
-      "description": "Jensbury and the ongoing city-building sessions from the StreamGamerJen side of SGJ.",
-      "url": "https://www.youtube.com/@StreamGamerJen/playlists",
+      "description": "Jensbury and the ongoing city-building sessions from the SimGamerJen+ side of SGJ.",
+      "url": "https://www.youtube.com/@SimGamerJenPlus/playlists",
       "cta": "Explore Foundation playlists ↗",
-      "channel": "StreamGamerJen",
+      "channel": "SimGamerJen+",
       "keywords": ["foundation", "jensbury"]
     },
     {
       "code": "STREAM",
-      "title": "StreamGamerJen Playlists",
+      "title": "SimGamerJen+ Playlists",
       "description": "Non-simulation streams, VODs and side projects collected on the second YouTube channel.",
-      "url": "https://www.youtube.com/@StreamGamerJen/playlists",
-      "cta": "Browse StreamGamerJen playlists ↗",
-      "channel": "StreamGamerJen",
-      "keywords": ["star wars", "zero company", "arc raiders", "streamgamerjen"]
+      "url": "https://www.youtube.com/@SimGamerJenPlus/playlists",
+      "cta": "Browse SimGamerJen+ playlists ↗",
+      "channel": "SimGamerJen+",
+      "keywords": ["star wars", "zero company", "arc raiders", "simgamerjenplus"]
     }
   ]
 }

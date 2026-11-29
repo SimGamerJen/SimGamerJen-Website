@@ -1,4 +1,4 @@
-const CHANNELS=[{key:'sgj',handle:'SimGamerJen',label:'SimGamerJen',channelId:'UCcebjrLjxmNpfJvu2WoYP6Q',refreshSecret:'YOUTUBE_REFRESH_TOKEN_SGJ'},{key:'stream',handle:'SimGamerJen+',label:'SimGamerJen+',refreshSecret:'YOUTUBE_REFRESH_TOKEN_STREAMGAMERJEN'}];
+const CHANNELS=[{key:'sgj',handle:'SimGamerJen',label:'SimGamerJen',channelId:'UCcebjrLjxmNpfJvu2WoYP6Q',refreshSecret:'YOUTUBE_REFRESH_TOKEN_SGJ'},{key:'stream',handle:'SimGamerJenPlus',label:'SimGamerJen+',refreshSecret:'YOUTUBE_REFRESH_TOKEN_STREAMGAMERJEN'}];
 const YOUTUBE_HEADERS={'User-Agent':'Mozilla/5.0 (compatible; SimGamerJenWebsite/1.0; +https://simgamerjen.com)','Accept-Language':'en-GB,en;q=0.9'};
 function decodeXml(v=''){return v.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g,'$1').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;|&apos;/g,"'").replace(/&#(\d+);/g,(_,n)=>String.fromCodePoint(Number(n))).replace(/&#x([0-9a-f]+);/gi,(_,n)=>String.fromCodePoint(parseInt(n,16)));}
 function textTag(xml,tag){const m=xml.match(new RegExp(`<${tag}(?:\\s[^>]*)?>([\\s\\S]*?)<\\/${tag}>`,'i'));return m?decodeXml(m[1].trim()):'';}

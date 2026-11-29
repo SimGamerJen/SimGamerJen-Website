@@ -65,7 +65,7 @@
     if (value === '1') return 'twitch';
     if (value.startsWith('youtube=')) value = value.slice('youtube='.length);
     if (value === 'sgj' || value === 'youtube-simgamerjen') return 'youtube-sgj';
-    if (value === 'stream' || value === 'streamgamerjen' || value === 'youtube-streamgamerjen') return 'youtube-stream';
+    if (value === 'stream' || value === 'simgamerjenplus' || value === 'youtube-simgamerjenplus') return 'youtube-stream';
     return value;
   }
 
@@ -73,7 +73,7 @@
     const base = demoBase();
     const twitch = { live: true, viewers: 42, startedAt: new Date(Date.now() - 42 * 60000).toISOString(), url: 'https://www.twitch.tv/simgamerjen' };
     const sgj = { live: true, channel: 'SimGamerJen', viewers: 57, startedAt: new Date(Date.now() - 47 * 60000).toISOString(), url: 'https://www.youtube.com/@SimGamerJen/live' };
-    const stream = { live: true, channel: 'StreamGamerJen', viewers: 31, startedAt: new Date(Date.now() - 49 * 60000).toISOString(), url: 'https://www.youtube.com/@StreamGamerJen/live' };
+    const stream = { live: true, channel: 'SimGamerJen+', viewers: 31, startedAt: new Date(Date.now() - 49 * 60000).toISOString(), url: 'https://www.youtube.com/@SimGamerJenPlus/live' };
     const resolved = normaliseDemoMode(mode);
 
     if (resolved === 'upcoming-sgj' || resolved === 'up-next-sgj') return {
@@ -93,10 +93,10 @@
       live: false,
       state: 'upcoming',
       upcoming: {
-        channel: 'StreamGamerJen',
+        channel: 'SimGamerJen+',
         title: 'Foundation | Back to Jensbury',
         scheduledStartTime: new Date(Date.now() + 19 * 60 * 60000).toISOString(),
-        url: 'https://www.youtube.com/@StreamGamerJen/live',
+        url: 'https://www.youtube.com/@SimGamerJenPlus/live',
         thumbnail: '',
       },
     };
